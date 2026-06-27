@@ -1,0 +1,53 @@
+                        PROJECT-2
+                    RESEARCH DOCUMENT
+
+1.Introduction:
+  Modern cloud applications require scalability,security,and high availability.AWS provides managed services that enable organizations to build resilient infrastructure while reducing operational complexity
+
+2.Project Objectives:
+  ~Design a custom
+  ~Create public and private subnets
+  ~Configure NAT Gateway
+  ~Deploy Auto Scaling Groups
+  ~Implement Bastion Host access
+  ~Deploy a sample web application
+  ~Configure an Application Load Balancer
+
+3.Architecture Overview:
+  The solution uses two availability zones.public subnets host NAT gateways and bastion host instances,while private subnets host application servers managed through an auto scaling groups
+
+4.Virtual Private Cloud (VPC) Setup:
+  Create a vpc with two availability zones,two public subnets,two private subnets,and NAT gateways.This provides network isolation,security,and fault tolerance
+
+5.Launch Template Configuration:
+  A Launch Template standardizes EC2 deployment by defining the Ubuntu AMI,t3.micro instances type,SSH key pair,and security groups
+ 
+6.Auto Scaling Group:
+  Auto Scaling automatically launches or terminates EC2 instances based on demand.Desired capacity is set to 2,minimum capacity to 1,and maximum capacity to 4.
+
+7.Bastion Host Implementation:
+  A Bastion Host is deployed in a public subnet to provide secure SSH access to EC2 instances running in private subnets
+
+8.Secure Access Using MobaXterm:
+  MobaXterm  is used to connect  to the Bastion Host and subsequently  access private EC2 instances using SSH tunneling and key-based authentication 
+
+9.Application Deployement:
+  A sample HTML webpage is created using the vim editor and stored as index.html. This demonstrate basic application deployment on Linux servers 
+
+10.Target Group Configuration: 
+  A Target Group is created and configured on port 8000.Private EC2 instances are registered as targets to receive traffic from the load balancer
+
+11.Application Load Balancer:
+  The Application Load Balancer distributes incoming traffic across multiple EC2 instances,ensuring high availability and improved performance
+
+12.Security Considerations:
+  Security Groups,private subnet placement,Bastion Host access,SSH key authentication,and controlled inbound rules help secure the environment
+
+13.Real-World Use Case:
+  E-commerce websites,learning management systems,banking portals,and SaaS applications commonly use this architecture to ensure scalability and availability
+
+14.Benefits of the Project:
+  High Availability,scalability,fault tolerance,improved security,cost optimization,and Cloud-Native best practices
+
+15.OverView:
+  This project provides practical experience with AWS networking,compute,security,and load balancing services.It serves as a strong foundation for cloud engineering and DevOps careers
